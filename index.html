@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Trojan Simulator</title>
+<style>
+body {
+    background: #080808;
+    color: #ff3333;
+    font-family: Consolas, monospace;
+    text-align: center;
+    padding-top: 100px;
+}
+.box {
+    border: 2px solid red;
+    padding: 30px;
+    width: 400px;
+    margin: auto;
+    box-shadow: 0 0 25px red;
+}
+h1 {
+    animation: blink 0.7s infinite;
+}
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+button {
+    background: red;
+    color: white;
+    border: 0;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+#status { color: white; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1>⚠ TROJAN DETECTED ⚠</h1>
+<h2>СИСТЕМА ПОД УГРОЗОЙ!</h2>
+<p>Обнаружена подозрительная активность.</p>
+<p>Угроза: Trojan.2026</p>
+<p>Статус: ВЗЛОМАН </p>
+
+<button onclick="scan()">СКАНИРОВАТЬ</button>
+
+<div id="status"></div>
+</div>
+
+<script>
+function scan() {
+    let status = document.getElementById("status");
+    status.innerHTML = "Идёт сканирование...";
+
+    let progress = 0;
+
+    let timer = setInterval(() => {
+        progress += 10;
+        status.innerHTML = "Сканирование: " + progress + "%";
+
+        if (progress >= 100) {
+            clearInterval(timer);
+            status.innerHTML =
+            "⚠ ОБНАРУЖЕНО 3 УГРОЗЫ!<br>скинь 500 рублей и свободен.";
+        }
+    }, 400);
+}
+</script>
+
+</body>
+</html>
